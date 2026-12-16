@@ -52,8 +52,8 @@ ${ld}
 const splashTop = (b, imgUrl) => `<script>(function(){var seen=false;try{seen=!!sessionStorage.getItem("namu-splash")}catch(e){}var force=/[?&]intro/.test(location.search)||location.hash==="#intro";try{if((!seen||force)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash-on")}}catch(e){}})()</script>
 <div id="intro-splash" aria-hidden="true">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mb-l" x="-15%" y="0" width="130%" height="100%"><feGaussianBlur id="mbl" stdDeviation="0 0"/></filter><filter id="mb-r" x="-15%" y="0" width="130%" height="100%"><feGaussianBlur id="mbr" stdDeviation="0 0"/></filter></svg>
-  <div class="door door-l">${b.doorImage ? `<img class="fill" src="${imgUrl(b.doorImage)}" alt="" decoding="async"><img class="main" src="${imgUrl(b.doorImage)}" alt="" fetchpriority="high" decoding="async">` : ""}</div>
-  <div class="door door-r">${b.doorImage ? `<img class="fill" src="${imgUrl(b.doorImage)}" alt="" decoding="async"><img class="main" src="${imgUrl(b.doorImage)}" alt="" fetchpriority="high" decoding="async">` : ""}</div>
+  <div class="door door-l"${b.doorImage ? ` style="--door-img:url('${imgUrl(b.doorImage)}')"` : ""}>${b.doorImage ? `<img class="fill" src="${imgUrl(b.doorImage)}" alt="" decoding="async"><img class="main" src="${imgUrl(b.doorImage)}" alt="" fetchpriority="high" decoding="async">` : ""}</div>
+  <div class="door door-r"${b.doorImage ? ` style="--door-img:url('${imgUrl(b.doorImage)}')"` : ""}>${b.doorImage ? `<img class="fill" src="${imgUrl(b.doorImage)}" alt="" decoding="async"><img class="main" src="${imgUrl(b.doorImage)}" alt="" fetchpriority="high" decoding="async">` : ""}</div>
   <button type="button" class="sp-skip">건너뛰기</button>
 </div>`;
 const SPLASH_JS = `<script>

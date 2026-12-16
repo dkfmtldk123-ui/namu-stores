@@ -356,3 +356,9 @@ section.gal h2 { margin-bottom: 36px; }
 .gitem:hover img { transform: scale(1.08); }
 @keyframes roll { to { transform: translateX(calc(-50% - 7px)); } }
 @media (prefers-reduced-motion: reduce) { .roll { overflow-x: auto; } .roll-track { animation: none; } }
+
+/* 입장 인트로: 문 사진을 양옆으로 이어 붙여 화면 전체를 문으로 채움 (흐린 배경 사용 안 함) */
+.door { background-color: #8a4510; background-image: var(--door-img); background-repeat: repeat-x; background-size: var(--W) var(--H); background-position-y: 0; }
+.door img { display: none; }
+.door-l { background-position-x: calc(50vw - var(--W) / 2); }
+.door-r { background-position-x: calc(var(--W) / -2); }
