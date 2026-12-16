@@ -357,8 +357,9 @@ section.gal h2 { margin-bottom: 36px; }
 @keyframes roll { to { transform: translateX(calc(-50% - 7px)); } }
 @media (prefers-reduced-motion: reduce) { .roll { overflow-x: auto; } .roll-track { animation: none; } }
 
-/* 입장 인트로: 문 사진을 양옆으로 이어 붙여 화면 전체를 문으로 채움 (흐린 배경 사용 안 함) */
-.door { background-color: #8a4510; background-image: var(--door-img); background-repeat: repeat-x; background-size: var(--W) var(--H); background-position-y: 0; }
+/* 입장 인트로: 문 두 짝(각 짝이 화면 절반을 통으로 채움). 사진 가운데 이음새 = 화면 가운데 */
+#intro-splash { --BW: max(100vw, calc(100svh * 1.78723)); --BH: max(100svh, calc(100vw / 1.78723)); }
+.door { background-color: #8a4510; background-image: var(--door-img); background-repeat: no-repeat; background-size: var(--BW) var(--BH); background-position-y: calc((100svh - var(--BH)) / 2); }
 .door img { display: none; }
-.door-l { background-position-x: calc(50vw - var(--W) / 2); }
-.door-r { background-position-x: calc(var(--W) / -2); }
+.door-l { background-position-x: calc(50vw - var(--BW) / 2); }
+.door-r { background-position-x: calc(var(--BW) / -2); }
