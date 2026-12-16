@@ -101,8 +101,11 @@ function storePage(s) {
   const imgUrl = (p) => esc("../" + p); // 매장 페이지는 /slug/ 안에 있으므로 한 단계 위
   const heroImg = s.images?.hero ? ` has-img" style="--hero-img:url('${imgUrl(s.images.hero)}')` : "";
   const introBg = s.images?.intro ? ` style="background-image:url('${imgUrl(s.images.intro)}')"` : "";
-  const gallery = s.images?.gallery?.length
-    ? `<section id="gallery" class="gal"><div class="wrap"><h2>갤러리</h2><div class="gallery">${s.images.gallery.map((p, i) => `<img src="${imgUrl(p)}" alt="${esc(b.name)} ${esc(s.name)} 매장 내부 ${i + 1}" loading="lazy">`).join("")}</div></div></section>`
+  const galList = s.images?.gallery || [];
+  const gal8 = galList.length ? Array.from({ length: Math.max(8, galList.length) }, (_, i) => galList[i % galList.length]) : [];
+  const galItem = (p, i, hidden) => `<div class="gitem"${hidden ? ' aria-hidden="true"' : ""}><img src="${imgUrl(p)}" alt="${hidden ? "" : `${esc(b.name)} ${esc(s.name)} 매장 내부 ${i + 1}`}" loading="lazy"></div>`;
+  const gallery = gal8.length
+    ? `<section id="gallery" class="gal"><div class="wrap"><h2>갤러리</h2></div><div class="roll"><div class="roll-track">${gal8.map((p, i) => galItem(p, i, false)).join("")}${gal8.map((p, i) => galItem(p, i, true)).join("")}</div></div></section>`
     : "";
   const firstHours = s.hours[0];
   const tel = s.phone.replace(/[^0-9+]/g, "");
@@ -159,7 +162,6 @@ ${splashTop(b, imgUrl)}
 <section id="intro"><div class="wrap intro-grid">
   <div class="ph">${s.images?.intro ? `<img src="${imgUrl(s.images.intro)}" alt="${esc(fullName)} 프라이빗룸과 테이블 좌석 내부" loading="lazy">` : "매장 사진"}</div>
   <div>
-    <div class="sec-label">01 · ABOUT</div>
     <h2>${esc(b.name)}<br>${esc(s.name)} 소개</h2>
     ${paras.map((t) => `<p class="intro-text">${esc(t)}</p>`).join("\n    ")}
     ${s.features?.length ? `<div class="chips">${s.features.map((f) => `<span class="chip">${esc(f)}</span>`).join("")}</div>` : ""}
@@ -169,7 +171,6 @@ ${gallery}
 
 <section id="info"><div class="wrap info-grid">
   <div class="info">
-    <div class="sec-label">02 · INFO</div>
     <h2>매장 정보</h2>
     <dl class="info">
       <dt>주소</dt><dd>${esc(s.address)}</dd>
@@ -186,7 +187,6 @@ ${gallery}
 </div></section>
 
 <section id="reserve" class="reserve"><div class="wrap">
-  <div class="sec-label">03 · RESERVATION</div>
   <h2>${esc(s.name)} 예약</h2>
   <p>원하시는 방법으로 예약해 주세요.</p>
   <div class="btns">${reserveBtns}
@@ -195,7 +195,6 @@ ${gallery}
 </div></section>
 
 <section id="menu" class="best"${s.images?.menuBg ? ` style="--menu-bg:url('${imgUrl(s.images.menuBg)}')"` : ""}><div class="wrap">
-  <div class="sec-label">04 · SIGNATURE</div>
   <h2>${esc(b.name)} 메뉴</h2>
   <p class="menu-sub">${esc(s.menuIntro || `${b.name}의 메뉴, 오늘은 뭘 먹을까요?`)}</p>
   <div class="pills" role="tablist">${cats.map((c, i) => `<button type="button" role="tab" class="pill${i === 0 ? " on" : ""}${featCats.has(c) ? " feat" : ""}" data-cat="${i}" aria-selected="${i === 0}">${esc(c)}</button>`).join("")}</div>
@@ -209,7 +208,6 @@ ${gallery}
 </div></section>
 
 ${faq.length ? `<section id="faq" class="faq"><div class="wrap">
-  <div class="sec-label">05 · FAQ</div>
   <h2>${esc(s.name)} 자주 묻는 질문</h2>
   <div class="faq-list">
     ${faq.map((f) => `<details class="qa"><summary><span class="q" aria-hidden="true">Q</span><span class="qt">${esc(f.q)}</span><i class="qi" aria-hidden="true"></i></summary><div class="qa-a"><span class="a" aria-hidden="true">A</span><p>${esc(f.a).replace(/\n/g, "<br>")}</p></div></details>`).join("\n    ")}
