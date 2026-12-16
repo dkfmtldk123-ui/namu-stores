@@ -50,10 +50,12 @@ const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-
 <link rel="stylesheet" href="style.css">
 `;
 body = body.replace(/href="\.\.\/"/, 'href="index.html"');
-writeFileSync(join(out, "gangnam.html"), head + body);
+const showMain = data.brand.showMainPage !== false;
+if (!showMain) body = body.replace(/href="index\.html"/, 'href="#"');
+writeFileSync(join(out, showMain ? "gangnam.html" : "index.html"), head + body);
 
 // 메인 페이지(첫 화면): dist/index.html 을 같은 방식으로 변환, 매장 링크는 gangnam.html 로
-{
+if (showMain) {
   const h = readFileSync(join(root, "dist", "index.html"), "utf8");
   let mb = h.slice(h.indexOf("<body") , h.lastIndexOf("</body>"));
   mb = mb.replace(/^<body[^>]*>/, "").replace(early, `<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash-on")}}catch(e){}</script>`);

@@ -50,6 +50,7 @@ python3 -m http.server 8765 --directory dist     # 확인용 임시 서버
 | `siteUrl` | 실제 도메인. **배포 전에 꼭 바꾸세요**(지금은 `https://example.com`). 대표 주소, 사이트맵, 검색용 정보에 쓰입니다 |
 | `naverVerification`, `googleVerification` | 네이버 서치어드바이저, 구글 서치콘솔의 소유 확인 코드. 비어 있으면 안 들어갑니다 |
 | `officialUrl`, `officialLabel` | 맨 아래 "공식 홈페이지" 버튼의 주소와 문구 |
+| `showMainPage` | `false` 이면 전 지점 목록(메인) 페이지를 만들지 않고, 주소 첫 화면에서 첫 매장 페이지로 바로 연결합니다. 다시 목록을 보이려면 이 줄을 지우거나 `true` 로 |
 | `doorImage` | 입장 인트로의 문 사진 |
 | `logoImage` | 상단 바에 들어가는 작은 로고 |
 

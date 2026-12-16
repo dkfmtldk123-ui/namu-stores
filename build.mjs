@@ -147,7 +147,7 @@ function storePage(s) {
 <body>
 ${splashTop(b, imgUrl)}
 <header class="topbar"><div class="wrap">
-  ${b.logoImage ? `<a class="nav-logo" href="../"><img src="${imgUrl(b.logoImage)}" alt="${esc(b.name)}" width="1200" height="298"></a>` : ""}
+  ${b.logoImage ? `<a class="nav-logo" href="${data.brand.showMainPage === false ? "./" : "../"}"><img src="${imgUrl(b.logoImage)}" alt="${esc(b.name)}" width="1200" height="298"></a>` : ""}
   <nav><a href="#intro">매장 소개</a><a href="#info">매장 정보</a><a href="#reserve">예약</a><a href="#menu">메뉴</a></nav>
 </div></header>
 
@@ -304,14 +304,21 @@ mkdirSync(dist, { recursive: true });
 copyFileSync(join(root, "style.css"), join(dist, "style.css"));
 if (existsSync(join(root, "images"))) cpSync(join(root, "images"), join(dist, "images"), { recursive: true });
 
-writeFileSync(join(dist, "index.html"), indexPage().replaceAll("__ROOT__", ""));
+// 메인(전 지점 목록) 페이지: brand.showMainPage 가 false 이면 만들지 않고 첫 매장 페이지로 바로 보냄
+const showMain = data.brand.showMainPage !== false;
+if (showMain) {
+  writeFileSync(join(dist, "index.html"), indexPage().replaceAll("__ROOT__", ""));
+} else {
+  const to = `${data.stores[0].slug}/`;
+  writeFileSync(join(dist, "index.html"), `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><title>${esc(data.brand.name)}</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="${siteUrl}/${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace("${to}"+location.search+location.hash)</script></head><body><a href="${to}">${esc(data.stores[0].name)}</a></body></html>\n`);
+}
 for (const s of data.stores) {
   mkdirSync(join(dist, s.slug), { recursive: true });
   writeFileSync(join(dist, s.slug, "index.html"), storePage(s).replaceAll("__ROOT__", "../"));
 }
 // 사이트맵 + robots.txt (검색엔진에 페이지 목록을 알려줌)
 const today = new Date().toISOString().slice(0, 10);
-const urls = [`${siteUrl}/`, ...data.stores.map((s) => `${siteUrl}/${s.slug}/`)];
+const urls = [...(showMain ? [`${siteUrl}/`] : []), ...data.stores.map((s) => `${siteUrl}/${s.slug}/`)];
 writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 const aiBots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "PerplexityBot", "Google-Extended", "Googlebot", "Bingbot", "Yeti"];
 writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\n${aiBots.map((u) => `User-agent: ${u}\nAllow: /\n`).join("\n")}\nSitemap: ${siteUrl}/sitemap.xml\n`);

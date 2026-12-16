@@ -1,5 +1,6 @@
 {
   "brand": {
+    "showMainPage": false,
     "name": "이자카야 나무",
     "siteUrl": "https://example.com",
     "naverVerification": "",
