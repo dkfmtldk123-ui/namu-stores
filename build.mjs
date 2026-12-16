@@ -102,7 +102,7 @@ function storePage(s) {
   const heroImg = s.images?.hero ? ` has-img" style="--hero-img:url('${imgUrl(s.images.hero)}')` : "";
   const introBg = s.images?.intro ? ` style="background-image:url('${imgUrl(s.images.intro)}')"` : "";
   const gallery = s.images?.gallery?.length
-    ? `<div class="wrap gallery">${s.images.gallery.map((p, i) => `<img src="${imgUrl(p)}" alt="${esc(b.name)} ${esc(s.name)} 매장 내부 ${i + 1}" loading="lazy">`).join("")}</div>`
+    ? `<section id="gallery" class="gal"><div class="wrap"><h2>갤러리</h2><div class="gallery">${s.images.gallery.map((p, i) => `<img src="${imgUrl(p)}" alt="${esc(b.name)} ${esc(s.name)} 매장 내부 ${i + 1}" loading="lazy">`).join("")}</div></div></section>`
     : "";
   const firstHours = s.hours[0];
   const tel = s.phone.replace(/[^0-9+]/g, "");
@@ -164,8 +164,8 @@ ${splashTop(b, imgUrl)}
     ${paras.map((t) => `<p class="intro-text">${esc(t)}</p>`).join("\n    ")}
     ${s.features?.length ? `<div class="chips">${s.features.map((f) => `<span class="chip">${esc(f)}</span>`).join("")}</div>` : ""}
   </div>
-</div>
-${gallery}</section>
+</div></section>
+${gallery}
 
 <section id="info"><div class="wrap info-grid">
   <div class="info">

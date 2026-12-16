@@ -1,10 +1,10 @@
 /* ───────── 디자인 설정값 (여기만 고치면 전체가 바뀝니다) ───────── */
 :root {
   /* 색 */
-  --paper: #faf7f2;      /* 한지색 배경 */
+  --paper: #fbfaf7;      /* 밝은 배경 */
   --ink: #1a1714;        /* 먹색 글자 */
-  --rust: #a8321f;       /* 포인트(벽돌 붉은색) */
-  --sand: #e8b888;       /* 어두운 배경 위 포인트 */
+  --rust: #8f6a35;      /* 포인트(금빛 갈색) */
+  --sand: #d9b97f;      /* 어두운 배경 위 포인트(금색) */
   --peach: #e9a088;
   --bg: var(--paper);
   --bg-2: #f1ebe0;
@@ -296,3 +296,34 @@ html.enter .hero .wrap { animation: heroUp 1.2s .25s cubic-bezier(.2, .7, .2, 1)
 .hbtn.on:hover { background: rgba(255,255,255,.95); color: var(--ink); }
 .hbtn { flex-direction: column; gap: 2px; }
 .hbtn small { font-size: 11px; font-weight: 500; color: rgba(255,255,255,.65); }
+
+/* ───────── 공식 홈페이지 분위기 (어두운 갈색 + 금빛 포인트 + 명조 제목) ───────── */
+:root { --brown: #2a1c14; --brown-2: #1d130d; --gold: #d9b97f; }
+section h2 { font-family: var(--font-serif); font-weight: 700; letter-spacing: -.02em; font-size: clamp(30px, 5vw, 46px); line-height: 1.25; }
+.sec-label { color: var(--rust); letter-spacing: .14em; }
+/* 첫 화면: 가운데 정렬 */
+.hero { align-items: center; text-align: center; }
+.hero .wrap { padding: 120px 0 80px; }
+.hero .btns, .hero-meta { justify-content: center; }
+.hero::after { background: linear-gradient(to top, rgba(18,12,9,.75) 0%, rgba(18,12,9,.25) 60%, rgba(18,12,9,.45) 100%); }
+/* 소개 */
+.intro-text { color: #4a3f35; }
+.chip { background: transparent; border-color: #cdbba0; }
+/* 갤러리: 어두운 갈색 띠 */
+section.gal { background: var(--brown); color: #fff; }
+section.gal h2 { color: #fff; text-align: center; }
+section.gal .gallery { margin-top: 0; }
+section.gal .gallery img { border: 0; }
+/* 매장 정보: 어두운 갈색 띠 */
+#info { background: var(--brown-2); color: #f2e9db; }
+#info h2 { color: #fff; }
+#info .sec-label { color: var(--gold); }
+#info dl.info dt { color: var(--gold); }
+#info .map { border-color: rgba(255,255,255,.18); filter: grayscale(.5) brightness(.9); }
+/* 자주 묻는 질문 / 공식 홈페이지 버튼 */
+.official a { background: var(--brown); }
+.qa[open] { border-color: var(--rust); }
+/* 메뉴 구간은 금색 없이 회색·검정·흰색 톤 유지 (지점 추천메뉴 탭은 흰색 강조) */
+.best .pill.feat, .best .pill.feat.on { background: rgba(20,20,20,.62); border-color: #fff; color: #fff; box-shadow: none; }
+.best .pill.feat.on { background: #fff; color: #111; }
+.best .sec-label { color: #bdbdbd; }
