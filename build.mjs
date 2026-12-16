@@ -105,7 +105,7 @@ function storePage(s) {
   const gal8 = galList.length ? Array.from({ length: Math.max(8, galList.length) }, (_, i) => galList[i % galList.length]) : [];
   const galItem = (p, i, hidden) => `<div class="gitem"${hidden ? ' aria-hidden="true"' : ""}><img src="${imgUrl(p)}" alt="${hidden ? "" : `${esc(b.name)} ${esc(s.name)} 매장 내부 ${i + 1}`}" loading="lazy"></div>`;
   const gallery = gal8.length
-    ? `<section id="gallery" class="gal"><div class="wrap"><h2>갤러리</h2></div><div class="roll"><div class="roll-track">${gal8.map((p, i) => galItem(p, i, false)).join("")}${gal8.map((p, i) => galItem(p, i, true)).join("")}</div></div></section>`
+    ? `<section id="gallery" class="gal"><div class="wrap"><h2>매장 이미지</h2></div><div class="roll"><div class="roll-track">${gal8.map((p, i) => galItem(p, i, false)).join("")}${gal8.map((p, i) => galItem(p, i, true)).join("")}</div></div></section>`
     : "";
   const firstHours = s.hours[0];
   const tel = s.phone.replace(/[^0-9+]/g, "");
